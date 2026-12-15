@@ -16,12 +16,12 @@ public:
         ListNode* fast = head;
         fast = head->next->next;
         while(fast!=NULL && fast->next!=NULL){
-            slow=slow->next;
-            fast= fast->next->next;
+            slow = slow->next;
+            fast = fast->next->next;
         }
-        ListNode* mid = slow->next;
-        slow->next =slow->next->next;
-        delete mid;
+        ListNode* middle = slow->next;
+        slow->next = slow->next->next;
+        delete middle;
         return head;
     }
 };
