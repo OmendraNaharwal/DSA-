@@ -5,17 +5,18 @@ public:
         for(int i=0;i<nums.size();i++){
             mp[nums[i]]++;
         }
+        priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>> minh;
+        for(auto i : mp){
+            minh.push({i.second,-i.first});
+        }
         vector<int> ans;
-        vector<pair<int,int>> vec(mp.begin(), mp.end());
-        sort(vec.begin(), vec.end(), [](auto &a, auto &b){
-            if(a.second == b.second)
-                return a.first > b.first;
-            return a.second < b.second;
-        });
-        for(auto &p : vec){
-            for(int i = 0; i < p.second; i++){
-                ans.push_back(p.first);
+        while(minh.size()>0){
+            int freq = minh.top().first;
+            int ele = -minh.top().second;
+            while(freq--){
+                ans.push_back(ele);
             }
+            minh.pop();
         }
         return ans;
     }
