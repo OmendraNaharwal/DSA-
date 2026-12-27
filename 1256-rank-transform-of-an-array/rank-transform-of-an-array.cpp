@@ -1,18 +1,23 @@
 class Solution {
 public:
     vector<int> arrayRankTransform(vector<int>& arr) {
-        map<int,int> s;
-        int n = arr.size();
-        vector<int> ans=arr;
-        sort(ans.begin(),ans.end());
-        ans.erase(unique(ans.begin(), ans.end()), ans.end());
-        for(int i=0;i<ans.size();i++){
-            s[ans[i]]=i+1;
+        priority_queue<int, vector<int> , greater<int>> minh;
+        for(int i=0;i<arr.size();i++){
+            minh.push(arr[i]);
         }
-        vector<int> a;
-        for(int x : arr) {
-            a.push_back(s[x]);
+        unordered_map<int, int> mp;
+        int rank = 1;
+        while(minh.size()>0){
+            int x = minh.top();
+            minh.pop();
+            if(mp.find(x)==mp.end()){
+                mp[x]= rank;
+                rank++;
+            }
         }
-        return a;
+        for(int i=0;i<arr.size();i++){
+            arr[i] = mp[arr[i]];
+        }
+        return arr;
     }
 };
